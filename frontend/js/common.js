@@ -25,17 +25,55 @@ async function apiRequest(endpoint, options = {}) {
     // 合并选项
     const mergedOptions = { ...defaultOptions, ...options };
     
-    // 如果是FormData，不需要设置Content-Type
+    // 如果是FormData，不需要设置Content-Type（让浏览器自动设置multipart/form-data）
     if (options.body instanceof FormData) {
         delete mergedOptions.headers['Content-Type'];
     }
     
     try {
         const response = await fetch(`${API_BASE_URL}${endpoint}`, mergedOptions);
-        const data = await response.json();
         
+        // 先检查响应状态
         if (!response.ok) {
-            throw new Error(data.error || '请求失败');
+            let errorMessage = '请求失败';
+            
+            // 尝试解析JSON错误信息
+            try {
+                const errorData = await response.json();
+                errorMessage = errorData.error || `请求失败 (${response.status})`;
+            } catch (jsonError) {
+                // 如果不是JSON，尝试获取文本内容
+                try {
+                    const text = await response.text();
+                    // 检查是否是HTML页面
+                    if (text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
+                        errorMessage = `服务器返回了错误页面，请检查网络连接或联系管理员 (状态码: ${response.status})`;
+                    } else {
+                        errorMessage = text || `请求失败 (${response.status})`;
+                    }
+                } catch (textError) {
+                    errorMessage = `请求失败 (状态码: ${response.status})`;
+                }
+            }
+            
+            throw new Error(errorMessage);
+        }
+        
+        // 解析成功的响应
+        let data;
+        try {
+            data = await response.json();
+        } catch (jsonError) {
+            // 如果响应不是JSON，尝试获取文本
+            try {
+                const text = await response.text();
+                if (text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
+                    throw new Error('服务器返回了HTML页面而不是JSON数据');
+                }
+                throw new Error('响应格式错误，不是有效的JSON');
+            } catch (textError) {
+                throw new Error('无法解析服务器响应');
+            }
         }
         
         return data;

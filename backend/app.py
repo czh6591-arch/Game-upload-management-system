@@ -33,15 +33,6 @@ def create_app(config_name='default'):
         ext = filename.rsplit('.', 1)[1].lower()
         return ext in app.config['ALLOWED_EXTENSIONS'].get(file_type, set())
     
-    # 首页路由 - 提供前端页面
-    @app.route('/')
-    def index():
-        return send_from_directory(app.static_folder, 'index.html')
-    
-    @app.route('/<path:path>')
-    def static_file(path):
-        return send_from_directory(app.static_folder, path)
-    
     # 上传文件服务
     @app.route('/uploads/<folder>/<filename>')
     def uploaded_file(folder, filename):
@@ -306,6 +297,15 @@ def create_app(config_name='default'):
     def get_all_applications():
         applications = Application.get_all()
         return jsonify({'applications': [app.to_dict() for app in applications]}), 200
+    
+    # 首页路由 - 提供前端页面（放在最后，确保API路由优先匹配）
+    @app.route('/')
+    def index():
+        return send_from_directory(app.static_folder, 'index.html')
+    
+    @app.route('/<path:path>')
+    def static_file(path):
+        return send_from_directory(app.static_folder, path)
     
     return app
 
