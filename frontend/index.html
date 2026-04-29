@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏上传管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🎮 游戏平台</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li><a href="#" id="my-applications-link" style="display: none;">我的申请</a></li>
+                <li><a href="#" id="submit-application-link" style="display: none;">提交申请</a></li>
+                <li><a href="#" id="admin-panel-link" style="display: none;">管理面板</a></li>
+            </ul>
+            <div class="user-info" id="user-info">
+                <span id="username-display" style="display: none;"></span>
+                <a href="login.html" id="login-link" class="btn btn-primary btn-sm">登录</a>
+                <a href="register.html" id="register-link" class="btn btn-secondary btn-sm">注册</a>
+                <button id="logout-btn" class="btn btn-secondary btn-sm" style="display: none;">退出登录</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">游戏列表</h1>
+        
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="搜索游戏名称或描述...">
+            </div>
+            <div class="filter-box">
+                <select id="type-filter">
+                    <option value="">全部类型</option>
+                </select>
+            </div>
+            <button id="search-btn" class="btn btn-primary">搜索</button>
+        </div>
+
+        <div class="games-grid" id="games-grid">
+            <div class="loading">加载中...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 游戏上传管理系统. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- 游戏详情模态框 -->
+    <div class="modal" id="game-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-game-title">游戏详情</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="game-detail">
+                <img id="modal-game-cover" class="game-detail-cover" src="" alt="游戏封面">
+                <div class="game-detail-info">
+                    <span id="modal-game-type" class="game-type"></span>
+                    <p id="modal-game-description"></p>
+                    <p><strong>发布时间：</strong><span id="modal-game-created"></span></p>
+                    <a id="modal-game-download" href="#" class="btn btn-primary" target="_blank">下载游戏</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

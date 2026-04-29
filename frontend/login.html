@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 游戏上传管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🎮 游戏平台</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="#" id="my-applications-link" style="display: none;">我的申请</a></li>
+                <li><a href="#" id="submit-application-link" style="display: none;">提交申请</a></li>
+                <li><a href="#" id="admin-panel-link" style="display: none;">管理面板</a></li>
+            </ul>
+            <div class="user-info" id="user-info">
+                <span id="username-display" style="display: none;"></span>
+                <a href="login.html" id="login-link" class="btn btn-primary btn-sm">登录</a>
+                <a href="register.html" id="register-link" class="btn btn-secondary btn-sm">注册</a>
+                <button id="logout-btn" class="btn btn-secondary btn-sm" style="display: none;">退出登录</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="form-container">
+            <h1 class="section-title" style="text-align: center; margin-bottom: 2rem;">用户登录</h1>
+            
+            <div id="message-container"></div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" required placeholder="请输入用户名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" required placeholder="请输入密码">
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">登录</button>
+                </div>
+                
+                <p style="text-align: center; margin-top: 1rem;">
+                    还没有账号？<a href="register.html">立即注册</a>
+                </p>
+            </form>
+            
+            <div style="margin-top: 2rem; padding: 1rem; background-color: #f8f9fa; border-radius: 5px;">
+                <h4 style="margin-bottom: 0.5rem; color: #495057;">测试账号</h4>
+                <p style="font-size: 0.9rem; color: #6c757d;">
+                    <strong>管理员：</strong>用户名: admin, 密码: admin123<br>
+                    <strong>玩家：</strong>用户名: user, 密码: user123
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 游戏上传管理系统. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
