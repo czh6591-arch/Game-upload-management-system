@@ -33,13 +33,17 @@ let currentGameId = null;
 
 // 初始化
 document.addEventListener('DOMContentLoaded', async () => {
-    // 检查登录状态和管理员权限
-    if (!currentUser) {
+    // 主动检查登录状态（等待结果）
+    const user = await checkLoginStatus();
+    
+    // 检查登录状态
+    if (!user) {
         window.location.href = 'login.html';
         return;
     }
     
-    if (currentUser.role !== 'admin') {
+    // 检查管理员权限
+    if (user.role !== 'admin') {
         showMessage('您没有管理员权限', 'error');
         window.location.href = 'index.html';
         return;

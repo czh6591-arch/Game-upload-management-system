@@ -14,8 +14,11 @@ let currentApplicationId = null;
 
 // 初始化
 document.addEventListener('DOMContentLoaded', async () => {
+    // 主动检查登录状态（等待结果）
+    const user = await checkLoginStatus();
+    
     // 检查登录状态
-    if (!currentUser) {
+    if (!user) {
         window.location.href = 'login.html';
         return;
     }
