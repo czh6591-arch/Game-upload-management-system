@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户中心 - 游戏上传管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🎮 游戏平台</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="user-dashboard.html" class="active">我的申请</a></li>
+                <li><a href="#" id="submit-application-link">提交申请</a></li>
+                <li><a href="#" id="admin-panel-link" style="display: none;">管理面板</a></li>
+            </ul>
+            <div class="user-info" id="user-info">
+                <span id="username-display" style="display: none;"></span>
+                <a href="login.html" id="login-link" class="btn btn-primary btn-sm">登录</a>
+                <a href="register.html" id="register-link" class="btn btn-secondary btn-sm">注册</a>
+                <button id="logout-btn" class="btn btn-secondary btn-sm" style="display: none;">退出登录</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">我的游戏申请</h1>
+        
+        <div style="margin-bottom: 1.5rem;">
+            <button id="new-application-btn" class="btn btn-primary">提交新申请</button>
+        </div>
+        
+        <div id="message-container"></div>
+        
+        <div class="applications-list" id="applications-list">
+            <div class="loading">加载中...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 游戏上传管理系统. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- 提交申请模态框 -->
+    <div class="modal" id="application-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>提交游戏上传申请</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            
+            <form id="application-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="game-name">游戏名称 *</label>
+                    <input type="text" id="game-name" name="game_name" required placeholder="请输入游戏名称">
+                </div>
+                
+                <div class="form-group">
+                    <label for="game-type">游戏类型 *</label>
+                    <select id="game-type" name="game_type" required>
+                        <option value="">请选择游戏类型</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="game-description">游戏简介</label>
+                    <textarea id="game-description" name="game_description" placeholder="请输入游戏简介"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cover-image">游戏封面</label>
+                    <input type="file" id="cover-image" name="cover_image" accept="image/*">
+                    <p class="help-text">支持 PNG、JPG、JPEG、GIF 格式</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="game-file">游戏文件</label>
+                    <input type="file" id="game-file" name="game_file">
+                    <p class="help-text">支持 ZIP、RAR、EXE、HTML 格式，最大 100MB</p>
+                </div>
+                
+                <div class="form-group" style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">提交申请</button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary" style="flex: 1;">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 申请详情模态框 -->
+    <div class="modal" id="application-detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detail-modal-title">申请详情</h2>
+                <button class="modal-close" id="detail-modal-close">&times;</button>
+            </div>
+            
+            <div id="application-detail-content">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>

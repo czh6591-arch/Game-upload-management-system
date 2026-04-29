@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 游戏上传管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🎮 游戏平台</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="#" id="my-applications-link" style="display: none;">我的申请</a></li>
+                <li><a href="#" id="submit-application-link" style="display: none;">提交申请</a></li>
+                <li><a href="#" id="admin-panel-link" style="display: none;">管理面板</a></li>
+            </ul>
+            <div class="user-info" id="user-info">
+                <span id="username-display" style="display: none;"></span>
+                <a href="login.html" id="login-link" class="btn btn-primary btn-sm">登录</a>
+                <a href="register.html" id="register-link" class="btn btn-secondary btn-sm">注册</a>
+                <button id="logout-btn" class="btn btn-secondary btn-sm" style="display: none;">退出登录</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="form-container">
+            <h1 class="section-title" style="text-align: center; margin-bottom: 2rem;">用户注册</h1>
+            
+            <div id="message-container"></div>
+            
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" required placeholder="请输入用户名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" required placeholder="请输入密码">
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password">确认密码</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required placeholder="请再次输入密码">
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">注册</button>
+                </div>
+                
+                <p style="text-align: center; margin-top: 1rem;">
+                    已有账号？<a href="login.html">立即登录</a>
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 游戏上传管理系统. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>
