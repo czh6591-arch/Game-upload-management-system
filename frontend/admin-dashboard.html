@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理面板 - 游戏上传管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">🎮 游戏平台</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="user-dashboard.html" id="my-applications-link" style="display: none;">我的申请</a></li>
+                <li><a href="#" id="submit-application-link" style="display: none;">提交申请</a></li>
+                <li><a href="admin-dashboard.html" class="active">管理面板</a></li>
+            </ul>
+            <div class="user-info" id="user-info">
+                <span id="username-display" style="display: none;"></span>
+                <a href="login.html" id="login-link" class="btn btn-primary btn-sm">登录</a>
+                <a href="register.html" id="register-link" class="btn btn-secondary btn-sm">注册</a>
+                <button id="logout-btn" class="btn btn-secondary btn-sm" style="display: none;">退出登录</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">管理面板</h1>
+        
+        <div id="message-container"></div>
+        
+        <div class="admin-panel">
+            <div class="admin-sidebar">
+                <h3>管理菜单</h3>
+                <ul class="admin-menu">
+                    <li><a href="#" class="active" data-tab="pending">待审核申请</a></li>
+                    <li><a href="#" data-tab="applications">所有申请</a></li>
+                    <li><a href="#" data-tab="games">游戏管理</a></li>
+                </ul>
+            </div>
+            
+            <div class="admin-content">
+                <!-- 待审核申请 -->
+                <div id="pending-tab" class="tab-content">
+                    <h2>待审核申请</h2>
+                    <div id="pending-applications-list">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+                
+                <!-- 所有申请 -->
+                <div id="applications-tab" class="tab-content" style="display: none;">
+                    <h2>所有申请</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>游戏名称</th>
+                                <th>类型</th>
+                                <th>状态</th>
+                                <th>提交时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applications-table-body">
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- 游戏管理 -->
+                <div id="games-tab" class="tab-content" style="display: none;">
+                    <h2>游戏管理</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>游戏名称</th>
+                                <th>类型</th>
+                                <th>状态</th>
+                                <th>发布时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="games-table-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 游戏上传管理系统. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- 审核详情模态框 -->
+    <div class="modal" id="review-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>审核申请</h2>
+                <button class="modal-close" id="review-modal-close">&times;</button>
+            </div>
+            
+            <div id="review-application-detail">
+                <div class="loading">加载中...</div>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <div class="form-group" id="reject-reason-group" style="display: none;">
+                    <label for="reject-reason">拒绝原因 *</label>
+                    <textarea id="reject-reason" placeholder="请输入拒绝原因"></textarea>
+                </div>
+                
+                <div class="form-group" style="display: flex; gap: 1rem;">
+                    <button id="approve-btn" class="btn btn-success" style="flex: 1;">通过</button>
+                    <button id="reject-btn" class="btn btn-danger" style="flex: 1;">拒绝</button>
+                    <button id="cancel-review-btn" class="btn btn-secondary" style="flex: 1;">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑游戏模态框 -->
+    <div class="modal" id="edit-game-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>编辑游戏信息</h2>
+                <button class="modal-close" id="edit-modal-close">&times;</button>
+            </div>
+            
+            <form id="edit-game-form">
+                <div class="form-group">
+                    <label for="edit-game-name">游戏名称</label>
+                    <input type="text" id="edit-game-name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-game-type">游戏类型</label>
+                    <select id="edit-game-type" name="type" required>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="edit-game-description">游戏简介</label>
+                    <textarea id="edit-game-description" name="description"></textarea>
+                </div>
+                
+                <div class="form-group" style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">保存</button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-secondary" style="flex: 1;">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>
